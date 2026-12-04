@@ -1,6 +1,6 @@
 # Dipti Madgaocar — portfolio V14
 
-Open index.html in a browser, or upload the contents of this folder to GitHub Pages or Netlify. The full project includes HTML, CSS, JavaScript, artwork and sample CSV datasets.
+The full project includes HTML, CSS, JavaScript, artwork and sample CSV datasets.
 
 ## V14: relaxed About animation and smaller cursor companion
 - About portraits reduced to 360px total width on desktop; animal scene to 300px; smaller songbird.
