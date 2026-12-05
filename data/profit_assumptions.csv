@@ -1,0 +1,7 @@
+parameter,value,unit
+monthly_orders,600,orders
+revenue_per_order,100,GBP
+variable_cost_per_order,65,GBP
+delayed_orders,10,percent
+fixed_cost,12000,GBP/month
+delay_cost,15,GBP/order

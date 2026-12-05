@@ -1,0 +1,6 @@
+lane,otif_pct,avg_delay_days,cost_index,volume
+UK-India Air,91,1.3,104,148
+UK-Europe Road,96,0.8,99,266
+UK-Middle East Air,88,1.9,112,103
+UK-Far East Sea,84,4.1,96,182
+Domestic Final Mile,97,0.5,101,321

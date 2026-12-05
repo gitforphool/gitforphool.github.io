@@ -1,0 +1,6 @@
+stage,avg_cycle_hours,share_delayed_pct,owner
+Quotation,6,8,Sales Ops
+Booking,14,11,Operations
+Customs Docs,21,27,Compliance
+Dispatch,10,9,Warehouse
+Proof of Delivery,18,22,Transport

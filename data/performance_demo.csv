@@ -1,0 +1,6 @@
+kpi,actual,target,unit
+On-time dispatch,94,96,%
+Invoice accuracy,98.6,99.2,%
+Forecast accuracy,87,90,%
+Customer response SLA,92,95,%
+Order cycle time,2.7,2.2,days
