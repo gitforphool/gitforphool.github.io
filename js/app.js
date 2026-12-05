@@ -15,19 +15,19 @@ if (menu && nav) menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', String(open));
 });
 
-/* Pixel companion + flower magic */
+/* Optional pixel companion */
 const companion = $('companion'), magic = $('magic'), petals = $('petals');
-let enabled = true;
-try { enabled = sessionStorage.getItem('groveMagic') !== 'off'; } catch (e) {}
+let enabled = false;
+try { enabled = sessionStorage.getItem('groveCompanionV16') === 'on'; } catch (e) {}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let x = 12, y = Math.max(4, innerHeight - 58), tx = x, ty = y, lastPose = 'idle', celebrateUntil = 0;
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 function toggleMagic() {
   if (!magic || !companion || !petals) return;
   magic.setAttribute('aria-pressed', String(enabled));
-  companion.hidden = !enabled;
-  petals.hidden = !enabled;
-  try { sessionStorage.setItem('groveMagic', enabled ? 'on' : 'off'); } catch (e) {}
+  companion.hidden = !enabled || reduced.matches;
+  petals.hidden = true;
+  try { sessionStorage.setItem('groveCompanionV16', enabled ? 'on' : 'off'); } catch (e) {}
 }
 if (magic && companion && petals) {
   magic.addEventListener('click', () => { enabled = !enabled; toggleMagic(); });
@@ -55,30 +55,7 @@ if (magic && companion && petals) {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  function bloom(px, py) {
-    if (!enabled || reduced.matches) return;
-    target(px, py);
-    celebrateUntil = performance.now() + 650;
-    const palette = ['#edb2cc', '#f5d583', '#b4a0e5', '#f0e6d2'];
-    for (let i = 0; i < 8; i++) {
-      const el = document.createElement('i'), a = i * Math.PI / 4;
-      el.className = 'petal';
-      el.style.left = px + 'px';
-      el.style.top = py + 'px';
-      el.style.setProperty('--flower', palette[i % 4]);
-      el.style.setProperty('--dx', Math.round(Math.cos(a) * (25 + Math.random() * 45)) + 'px');
-      el.style.setProperty('--dy', Math.round(Math.sin(a) * (25 + Math.random() * 45) - 15) + 'px');
-      petals.append(el);
-      setTimeout(() => el.remove(), 900);
-    }
-  }
-  document.addEventListener('click', e => {
-    if (!enabled) return;
-    if (e.detail === 0) {
-      const r = e.target.getBoundingClientRect();
-      bloom(r.x + r.width / 2, r.y + r.height / 2);
-    } else bloom(e.clientX, e.clientY);
-  });
+
 }
 
 /* Decorative floaters */
