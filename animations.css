@@ -1,0 +1,46 @@
+/* V14: relaxed About portraits; compact companions and reversible sprite loops. */
+.sprite-animation {
+  display:block; background-repeat:no-repeat; background-size:600% 100%;
+  background-position:0 0; image-rendering:pixelated; flex-shrink:0;
+  pointer-events:none; animation:gentle-loop 1.8s steps(1,end) infinite;
+}
+/* Reverse through the intermediate poses instead of jumping from pose six to pose one. */
+@keyframes gentle-loop {
+  0% {background-position:0% 0} 10% {background-position:20% 0}
+  20% {background-position:40% 0} 30% {background-position:60% 0}
+  40% {background-position:80% 0} 50% {background-position:100% 0}
+  60% {background-position:80% 0} 70% {background-position:60% 0}
+  80% {background-position:40% 0} 90% {background-position:20% 0}
+  100% {background-position:0% 0}
+}
+.about-hero.action-portraits {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:100%; max-width:390px; min-height:0; padding:12px 0; gap:6px; justify-self:center;
+}
+.roles-action {width:min(100%,360px);aspect-ratio:482/355;background-image:url('../assets/roles-action-strip.png');animation-duration:5s}
+.role-labels {width:min(100%,360px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center;color:#6b7953;font-size:.84rem;font-weight:600}
+.footer-pets.action-footer {height:auto;min-height:0;margin-top:20px;padding:0 14px 5px;background:linear-gradient(to bottom,transparent 0 67%,#e4e7c7 67% 100%);display:flex;justify-content:center;align-items:end;overflow:hidden}
+.pets-action {width:min(100%,300px);aspect-ratio:640/185;background-image:url('../assets/pets-action-strip.png');animation-duration:1.65s}
+.panel-heading {position:relative;align-items:center;min-height:44px;padding-right:0;gap:14px}
+.bird-flight {width:52px;height:44px;display:grid;place-items:center;flex:none;animation:bird-path 4s ease-in-out infinite;pointer-events:none;transform-origin:center}
+.songbird-action {width:34px;aspect-ratio:1;background-image:url('../assets/songbird-action-strip.png');animation-duration:.8s}
+@keyframes bird-path {0%,100% {transform:translate(-5px,1px)}25% {transform:translate(4px,-5px)}50% {transform:translate(9px,-1px)}75% {transform:translate(0,-5px)}}
+body.motion-paused .sprite-animation,body.motion-paused .bird-flight {animation-play-state:paused!important}
+@media(max-width:900px) {
+  .about-hero.action-portraits {max-width:340px;justify-self:center}
+  .roles-action,.role-labels {width:min(100%,320px)}
+  .role-labels {font-size:.8rem}
+  .pets-action {width:min(100%,280px)}
+}
+@media(max-width:430px) {
+  .roles-action,.role-labels {width:min(100%,270px)}
+  .role-labels {font-size:.74rem}
+  .pets-action {width:min(100%,250px)}
+  .bird-flight {width:40px}
+  .songbird-action {width:30px}
+}
+@media(prefers-reduced-motion:reduce) {.sprite-animation,.bird-flight {animation:none!important;transform:none!important}}
+
+/* Smaller pointer companion; preserve original crisp pixel rendering. */
+#companion {width:28px;max-height:50px}
+@media(max-width:900px) {#companion {width:24px;max-height:43px}}
